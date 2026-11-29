@@ -1,43 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="description" content="Oddiy va qulay shaxsiy vazifalar ro‘yxati.">
+  <title>Vazifalarim</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
-
 <body>
-    <form id="todoForm">
-        <input type="text" placeholder="add new Task" id="taskInput" />
-        <button type="submit">Add</button>
+  <main class="page">
+    <header class="page-header">
+      <a class="brand" href="./" aria-label="Vazifalarim bosh sahifasi">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>vazifalarim</span>
+      </a>
+      <span class="privacy-pill"><span class="privacy-dot" aria-hidden="true"></span>Shaxsiy ro‘yxat</span>
+    </header>
 
-        <ul id="taskList"></ul>
-    </form>
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="eyebrow">REJALARINGIZ, TARTIB BILAN</p>
+      <h1 id="pageTitle">Bugungi vazifalar</h1>
+      <p class="intro-copy">Kichik qadamlar ham katta natijaga olib boradi.</p>
+    </section>
 
-    <script>
-        let form = document.getElementById("todoForm");
-        let taskInput = document.getElementById("taskInput");
-        let taskList = document.getElementById("taskList");
+    <section class="todo-card" aria-label="Vazifalarni boshqarish">
+      <div class="summary">
+        <div>
+          <p class="summary-label">Bajarilmagan</p>
+          <p class="summary-number" id="remainingCount">0 ta vazifa qoldi</p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-meta"><span>Jarayon</span><span id="progressLabel">0%</span></div>
+          <div class="progress-track" id="progressTrack" role="progressbar"
+               aria-label="Vazifalar bajarilish jarayoni" aria-valuemin="0"
+               aria-valuemax="100" aria-valuenow="0">
+            <span class="progress-fill" id="progressFill"></span>
+          </div>
+        </div>
+      </div>
 
-        form.addEventListener("submit", (event) => {
-            event.preventDefault();
-            let taskText = taskInput.value.trim();
-            if (taskText === "") return;
-            let li = document.createElement("li");
-            li.textContent = taskText;
-            let deleteButton = document.createElement("button");
-            deleteButton.textContent = "Delete";
-            li.appendChild(deleteButton);
-            taskList.appendChild(li);
-            deleteButton.addEventListener("click", () => {
-                taskList.removeChild(li);
-            });
-            taskInput.value = "";
-        });
-    </script>
+      <form class="task-form" id="taskForm">
+        <label class="visually-hidden" for="taskInput">Yangi vazifa</label>
+        <input id="taskInput" name="task" type="text" maxlength="120"
+               placeholder="Yangi vazifani yozing..." autocomplete="off" required>
+        <button class="add-button" type="submit"><span aria-hidden="true">＋</span><span>Qo‘shish</span></button>
+      </form>
 
+      <div class="list-toolbar">
+        <div class="filters" role="group" aria-label="Vazifalarni filtrlash">
+          <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">Hammasi</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Bajarilmagan</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Bajarilgan</button>
+        </div>
+        <button class="clear-button" id="clearCompleted" type="button" disabled>Bajarilganlarni tozalash</button>
+      </div>
+
+      <ul class="task-list" id="taskList" aria-label="Vazifalar"></ul>
+      <div class="empty-state" id="emptyState">
+        <span class="empty-icon" aria-hidden="true">✦</span>
+        <p class="empty-title" id="emptyTitle">Hozircha vazifa yo‘q</p>
+        <p class="empty-copy" id="emptyCopy">Birinchi vazifangizni yuqoriga yozing.</p>
+      </div>
+      <p class="storage-note" id="storageNote" role="status" aria-live="polite">Vazifalar faqat shu brauzerda saqlanadi.</p>
+    </section>
+
+    <footer class="page-footer">
+      <span>Oddiy reja. Aniq qadam.</span>
+      <span>Ma’lumotlar qurilmangizda saqlanadi</span>
+    </footer>
+  </main>
 </body>
-
 </html>
