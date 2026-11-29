@@ -1,18 +1,20 @@
 # Vazifalarim
 
-Sodda, moslashuvchan vazifalar ro‘yxati. Hech qanday kutubxona yoki server talab qilinmaydi.
-
-## Ishlatish
-
-index.html faylini brauzerda oching. GitHub Pages orqali joylashtirsangiz ham bo‘ladi.
+Brauzerda ishlaydigan, o‘zbekcha vazifalar ro‘yxati. Ilovani ishga tushirish uchun `index.html` faylini oching yoki GitHub Pages orqali joylang.
 
 ## Imkoniyatlar
 
-- Vazifa qo‘shish, tahrirlash va o‘chirish
-- Bajarilgan vazifalarni belgilash
-- Hammasi, bajarilmagan va bajarilgan bo‘yicha filtrlash
-- Bajarilgan vazifalarni birdan tozalash
-- Vazifalarni brauzerning localStorage xotirasida saqlash
+- Vazifalarni qo‘shish, tahrirlash, bajarilgan deb belgilash va o‘chirish
+- Hammasi, bajarilmagan va bajarilgan vazifalar bo‘yicha filtrlash
+- Muddat, muhimlik, teg va har kungi yoki haftalik takrorlanishni belgilash
+- Muddat yaqinligi, muhimlik yoki qo‘shilgan vaqt bo‘yicha saralash
+- Matn va teg orqali qidirish
+- Bugungi va muddati o‘tgan vazifalar sonini ko‘rish
+- Oy kalendarida muddatli vazifalarni ko‘rish va sana bo‘yicha filtrlash
+- Brauzer bildirishnomalarini yoqish; bildirishnoma faqat sayt ochiq turganda tekshiriladi
+- JSON zaxira nusxasini yuklab olish va zaxiradan vazifalarni import qilish
 - Telefon va kompyuter ekranlariga mos ko‘rinish
 
-Vazifalar faqat shu brauzer va qurilmada saqlanadi. Ular GitHub’ga yoki boshqa qurilmaga avtomatik sinxronlanmaydi.
+## Ma’lumotlar va zaxira
+
+Vazifalar brauzerning `localStorage` xotirasida saqlanadi. Ular boshqa qurilmaga avtomatik sinxronlanmaydi. Qurilma yoki brauzer ma’lumotlari tozalansa, vazifalarni qaytarish uchun avval zaxira nusxasini yuklab oling.

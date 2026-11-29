@@ -31,9 +31,15 @@
 
     <section class="todo-card" aria-label="Vazifalarni boshqarish">
       <div class="summary">
-        <div>
-          <p class="summary-label">Bajarilmagan</p>
-          <p class="summary-number" id="remainingCount">0 ta vazifa qoldi</p>
+        <div class="summary-left">
+          <div>
+            <p class="summary-label">Bajarilmagan</p>
+            <p class="summary-number" id="remainingCount">0 ta vazifa qoldi</p>
+          </div>
+          <div class="summary-mini">
+            <span>Bugun <strong id="todayCount">0</strong></span>
+            <span>Muddati o‘tgan <strong id="overdueCount">0</strong></span>
+          </div>
         </div>
         <div class="progress-wrap">
           <div class="progress-meta"><span>Jarayon</span><span id="progressLabel">0%</span></div>
@@ -46,11 +52,51 @@
       </div>
 
       <form class="task-form" id="taskForm">
-        <label class="visually-hidden" for="taskInput">Yangi vazifa</label>
-        <input id="taskInput" name="task" type="text" maxlength="120"
-               placeholder="Yangi vazifani yozing..." autocomplete="off" required>
-        <button class="add-button" type="submit"><span aria-hidden="true">＋</span><span>Qo‘shish</span></button>
+        <div class="task-entry">
+          <label class="visually-hidden" for="taskInput">Yangi vazifa</label>
+          <input id="taskInput" name="task" type="text" maxlength="120"
+                 placeholder="Yangi vazifani yozing..." autocomplete="off" required>
+          <button class="add-button" type="submit"><span aria-hidden="true">＋</span><span>Qo‘shish</span></button>
+        </div>
+        <div class="task-options">
+          <label>Muddat<input id="dueDateInput" type="date" aria-label="Vazifa muddati"></label>
+          <label>Muhimlik
+            <select id="priorityInput" aria-label="Vazifa muhimligi">
+              <option value="medium">O‘rtacha</option>
+              <option value="high">Yuqori</option>
+              <option value="low">Past</option>
+            </select>
+          </label>
+          <label>Teg
+            <input id="categoryInput" list="categoryOptions" maxlength="30" placeholder="Masalan, Ish" aria-label="Vazifa tegi">
+            <datalist id="categoryOptions">
+              <option value="Ish"></option><option value="O‘qish"></option>
+              <option value="Uy"></option><option value="Shaxsiy"></option>
+            </datalist>
+          </label>
+          <label>Takrorlash
+            <select id="repeatInput" aria-label="Vazifani takrorlash">
+              <option value="none">Yo‘q</option>
+              <option value="daily">Har kuni</option>
+              <option value="weekly">Har hafta</option>
+            </select>
+          </label>
+        </div>
       </form>
+
+      <div class="search-row">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Vazifani qidirish..." aria-label="Vazifalarni qidirish"></label>
+        <label class="category-filter-label">Teg
+          <select id="categoryFilter" aria-label="Teg bo‘yicha filtrlash"><option value="all">Barcha teglar</option></select>
+        </label>
+        <label class="sort-label">Saralash
+          <select id="sortSelect" aria-label="Vazifalarni saralash">
+            <option value="due">Muddat bo‘yicha</option>
+            <option value="priority">Muhimlik bo‘yicha</option>
+            <option value="newest">Yangilari avval</option>
+          </select>
+        </label>
+      </div>
 
       <div class="list-toolbar">
         <div class="filters" role="group" aria-label="Vazifalarni filtrlash">
@@ -58,21 +104,51 @@
           <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Bajarilmagan</button>
           <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Bajarilgan</button>
         </div>
-        <button class="clear-button" id="clearCompleted" type="button" disabled>Bajarilganlarni tozalash</button>
+        <div class="toolbar-actions">
+          <div class="view-switch" role="group" aria-label="Ko‘rinishni tanlash">
+            <button class="view-button is-selected" id="listViewButton" type="button" aria-pressed="true">Ro‘yxat</button>
+            <button class="view-button" id="calendarViewButton" type="button" aria-pressed="false">Kalendar</button>
+          </div>
+          <button class="clear-button" id="clearCompleted" type="button" disabled>Bajarilganlarni tozalash</button>
+        </div>
       </div>
 
+      <div class="calendar-panel" id="calendarPanel" hidden>
+        <div class="calendar-heading">
+          <button class="calendar-nav" id="previousMonth" type="button" aria-label="Oldingi oy">‹</button>
+          <h2 id="calendarMonth">Oy</h2>
+          <button class="calendar-nav" id="nextMonth" type="button" aria-label="Keyingi oy">›</button>
+        </div>
+        <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+          <span>Dush</span><span>Sesh</span><span>Chor</span><span>Pay</span><span>Jum</span><span>Shan</span><span>Yak</span>
+        </div>
+        <div class="calendar-grid" id="calendarDays"></div>
+      </div>
+
+      <div class="date-filter-row" id="dateFilterRow" hidden>
+        <span id="selectedDateLabel"></span>
+        <button type="button" id="clearDateFilter">Sanani tozalash</button>
+      </div>
       <ul class="task-list" id="taskList" aria-label="Vazifalar"></ul>
       <div class="empty-state" id="emptyState">
         <span class="empty-icon" aria-hidden="true">✦</span>
         <p class="empty-title" id="emptyTitle">Hozircha vazifa yo‘q</p>
         <p class="empty-copy" id="emptyCopy">Birinchi vazifangizni yuqoriga yozing.</p>
       </div>
+      <div class="backup-row">
+        <div class="backup-actions">
+          <button class="utility-button" id="exportBackup" type="button">Zaxirani yuklab olish</button>
+          <label class="utility-button file-button">Zaxirani import qilish<input id="importBackup" type="file" accept=".json,application/json" hidden></label>
+          <button class="utility-button" id="enableNotifications" type="button">Eslatmalarni yoqish</button>
+        </div>
+        <p class="reminder-help">Eslatmalar faqat sayt ochiq turganda ishlaydi.</p>
+      </div>
       <p class="storage-note" id="storageNote" role="status" aria-live="polite">Vazifalar faqat shu brauzerda saqlanadi.</p>
     </section>
 
     <footer class="page-footer">
       <span>Oddiy reja. Aniq qadam.</span>
-      <span>Ma’lumotlar qurilmangizda saqlanadi</span>
+      <span>Ma’lumotlar shu qurilmada saqlanadi</span>
     </footer>
   </main>
 </body>
